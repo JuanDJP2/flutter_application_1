@@ -11,7 +11,7 @@ class MyApp extends StatefulWidget {
   @override
   State<MyApp> createState() => _MyAppState();
 }
-
+//clase para eficiencia en los botones
 class _CustomButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onPressed;
