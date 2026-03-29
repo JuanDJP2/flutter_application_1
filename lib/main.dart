@@ -12,6 +12,24 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
+class _CustomButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  const _CustomButton({
+    required this.icon,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return FloatingActionButton(
+      onPressed: onPressed,
+      child: Icon(icon),
+    );
+  }
+}
+
 class _MyAppState extends State<MyApp> {
   int counter = 0;
   @override
@@ -37,36 +55,24 @@ class _MyAppState extends State<MyApp> {
           floatingActionButton: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              FloatingActionButton(
-                onPressed: (){
-                  setState(() {
-                    counter=0;
-                  });
-                },
-                child: Icon(Icons.refresh_rounded),
-                ),
-                SizedBox(height: 10,),
-              FloatingActionButton(
-                onPressed: (){
-                  setState(() {
-                    counter++;
-                  });
-                },
-                child: Icon(Icons.plus_one_rounded),
-                ),
-                SizedBox(height: 10,),
-              FloatingActionButton(
-                onPressed: (){
-                  setState(() {
-                    counter--;
-                  });
-                },
-                child: Icon(Icons.exposure_minus_1_rounded),
-                ),
-                SizedBox(height: 10,)
-            ],
-          ),
+            _CustomButton(
+            icon: Icons.refresh_rounded,
+            onPressed: () => setState(() => counter = 0),
+            ),
+            SizedBox(height: 10),
+            _CustomButton(
+            icon: Icons.plus_one_rounded,
+             onPressed: () => setState(() => counter++),
+            ),
+            SizedBox(height: 10),
+            _CustomButton(
+            icon: Icons.exposure_minus_1_rounded,
+            onPressed: () => setState(() => counter--),
+            ),
+             SizedBox(height: 10),
+          ],
         ),
+      ),
     );
   }
 }
